@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COSMIX — Un mundo de cosas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+:root{--bg:#fff6f9;--surf:rgba(255,255,255,.85);--ink:#2a1620;--mute:#8a6b77;--line:#f7dce6;--acc:#e8457c;--acc2:#ffe3ee;--glass:rgba(255,255,255,.55);--sh:0 12px 40px -12px rgba(232,69,124,.3),inset 0 1px 0 rgba(255,255,255,.9);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1016;--surf:#181924;--ink:#f3f4fa;--mute:#9a9db0;--line:#272838;--acc:#ff7aa8;--acc2:#3a1d2b;--glass:rgba(24,25,36,.72);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1016;--surf:#181924;--ink:#f3f4fa;--mute:#9a9db0;--line:#272838;--acc:#ff7aa8;--acc2:#3a1d2b;--glass:rgba(24,25,36,.72);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 500px at 90% -5%,#ffd3e3,transparent 60%),radial-gradient(500px 500px at -5% 45%,#ffe0ec,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.serif{font-family:'Fraunces',Georgia,serif;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:10px 12px 0}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--line);box-shadow:var(--sh)}
+.logo{font-weight:700;font-size:20px;letter-spacing:.14em}.logo i{font-style:normal;color:var(--acc)}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:40px;min-width:0}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--ink);min-width:0}
+.ib{position:relative;width:40px;height:40px;border-radius:14px;background:var(--surf);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none;transition:transform .2s}.ib:active{transform:scale(.92)}
+.bd{position:absolute;top:-5px;right:-5px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.hero{margin:18px 12px 0;max-width:1180px;margin-inline:auto;position:relative;overflow:hidden;border-radius:28px;padding:44px 24px 32px;background:radial-gradient(800px 400px at 85% 0%,#ffbdd6 0,transparent 60%),radial-gradient(600px 400px at 0% 100%,#ffe3d6 0,transparent 60%),#ffeaf2;min-height:480px;display:grid;gap:24px;align-items:center}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(800px 400px at 85% 0%,#33307a,transparent 60%),radial-gradient(600px 400px at 0% 100%,#4a2f2a,transparent 60%),#1a1b2a}}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:.98;margin:12px 0}.hero p{color:var(--mute);max-width:440px;font-size:16px;line-height:1.55}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:12px;font-weight:600;backdrop-filter:blur(10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn.g{background:var(--glass);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.stage{position:relative;height:260px}
+.orb{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:grid;place-items:center;box-shadow:var(--sh);animation:fl 6s ease-in-out infinite}
+.orb.a{width:170px;height:170px;left:8%;top:10%;background:linear-gradient(135deg,#ffd1e3,#f3c4ff);font-size:84px}
+.orb.b{width:120px;height:120px;right:10%;top:0;background:linear-gradient(135deg,#ffc9dc,#ffe0ec);font-size:56px;animation-delay:-2s}
+.orb.c{width:130px;height:130px;right:22%;bottom:0;background:linear-gradient(135deg,#ffd9e2,#ffb3cb);font-size:60px;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr;padding:64px 56px;min-height:560px}.stage{height:420px}.orb.a{width:260px;height:260px;font-size:120px}.orb.b{width:170px;height:170px;font-size:78px}.orb.c{width:180px;height:180px;font-size:84px}}
+section{padding:48px 0 4px}.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:12px}
+.sh h2{font-size:clamp(26px,5vw,38px);margin:0}.sh span{color:var(--mute);font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.cats{grid-template-columns:repeat(5,1fr)}}
+.cat{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cat:hover{transform:translateY(-6px)}.cat .em{position:absolute;top:14%;left:50%;transform:translateX(-50%);font-size:72px;transition:transform .35s}.cat:hover .em{transform:translateX(-50%) scale(1.15) rotate(-6deg)}
+.cat .gl{background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:9px 12px;font-weight:600;font-size:14px;color:var(--ink);display:flex;justify-content:space-between}
+.cat:last-child{grid-column:span 2}@media(min-width:800px){.cat:last-child{grid-column:auto}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surf);font-size:13px;font-weight:600;transition:all .2s}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{font:inherit;font-size:13px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s;animation:up .5s both}.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.ph{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:76px;overflow:hidden}.ph:after{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(20px);z-index:0}.ph span{position:relative;z-index:1;transition:transform .4s}.card:hover .ph span{transform:scale(1.12) rotate(-5deg)}
+.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--glass);backdrop-filter:blur(8px);color:var(--ink)}
+.tag.o{background:var(--acc);color:#fff}.tag.x{background:var(--ink);color:var(--bg)}.ph.sold span{opacity:.4;filter:grayscale(.7)}.add:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}.ph.sold img{opacity:.45;filter:grayscale(.7)}.adm{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 28px)}.adm .in{max-width:760px;margin:0 auto}.fi{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);padding:0 12px;font:inherit;font-size:16px;color:var(--ink);margin:4px 0 10px}.sm{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-size:12px;font-weight:600}.sm.d{color:#d6336c}.sm.on{background:var(--ink);color:var(--bg)}.lb{font-size:12px;font-weight:600;color:var(--mute)}
+.ci{padding:12px 14px 14px}.ci small{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.ci h3{font-size:14px;margin:3px 0 8px;line-height:1.3;min-height:36px;font-weight:600}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:6px}.pr b{font-size:16px}.pr s{color:var(--mute);font-size:12px;margin-left:5px}
+.add{width:38px;height:38px;border-radius:12px;background:var(--acc);color:#fff;font-size:20px;font-weight:600;transition:transform .2s}.add:active{transform:scale(.88)}
+.off{display:grid;gap:14px}@media(min-width:800px){.off{grid-template-columns:1.2fr 1fr}}
+.news{display:grid;gap:12px}@media(min-width:800px){.news{grid-template-columns:repeat(3,1fr)}}
+.nw{border-radius:24px;padding:24px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.nw h3{font-size:22px;margin:0 0 6px}.nw p{margin:0;font-size:14px;color:#3b3e52}
+footer{margin-top:64px;background:var(--ink);color:var(--bg);padding:48px 0 28px}
+.fg{display:grid;gap:28px}@media(min-width:800px){.fg{grid-template-columns:1.5fr 1fr 1fr 1fr}}footer h4{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}footer a{display:block;font-size:14px;opacity:.85;margin:6px 0}
+.veil{position:fixed;inset:0;background:rgba(10,10,25,.4);backdrop-filter:blur(4px);z-index:40;animation:fi .25s}@keyframes fi{from{opacity:0}}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:50;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);animation:sl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateX(100%)}}
+.row{display:flex;gap:12px;align-items:center;padding:12px;background:var(--surf);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}.row .th{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none}
+.qt{display:flex;align-items:center;gap:8px;margin-top:6px}.qt button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;animation:up .3s}
+.dm{font-size:11px;color:var(--mute);text-align:center;padding:14px}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,#ffbcd6 0,transparent 32%),radial-gradient(circle at 80% 65%,#ffd0e4 0,transparent 32%),radial-gradient(circle at 50% 100%,#ffe3ef 0,transparent 35%);filter:blur(24px);animation:dr 16s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(5%,-4%) scale(1.12)}}
+.bar,.card,.row,.search,.ib,.chip,.sm,.fi,.pill,.stat{background:var(--glass);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.75);box-shadow:var(--sh)}
+.card{position:relative}.card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.5),transparent 32%)}
+.chip.on,.sm.on{background:linear-gradient(135deg,#ff8db5,#e8457c);color:#fff;border-color:transparent}
+.btn,.add{background:linear-gradient(135deg,#ff8db5,#e8457c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 26px -10px rgba(232,69,124,.7)}
+.cat .gl{background:rgba(255,255,255,.5);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}.stat{border-radius:16px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--mute)}
+.ann{text-align:center;font-size:12px;font-weight:600;padding:8px 12px;color:var(--acc)}
+.det{display:grid;gap:20px}@media(min-width:800px){.det{grid-template-columns:1fr 1fr}}.det .ph{font-size:140px}.btn:disabled{opacity:.5;cursor:not-allowed}
+</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useMemo}=React;
+const CATS=[["maquillaje","Maquillaje","💄",["#ffd9e6","#f7c6ee"]],["mochilas","Mochilas","🎒",["#ffd3e6","#e9c9ff"]],["peluches","Peluches","🧸",["#ffe0d2","#ffc4d2"]],["accesorios","Accesorios","🕶️",["#ffd6e6","#ffbfd6"]],["regalos","Regalos","🎁",["#f6d9ff","#ffcfe2"]]];
+const T=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));const N=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const D0={1:"Doce tonos mate y brillantes de alta pigmentación, para looks de día y de noche.",2:"Labial cremoso de acabado satinado y cómodo de llevar todo el día.",3:"Rubor en crema ligero que se difumina fácil y deja un acabado natural.",4:"Mochila resistente con compartimento acolchado para laptop y bolsillos ocultos.",5:"Mini mochila liviana, ideal para salidas y el día a día.",6:"Peluche de capibara en forma de mochila, suave y con correas ajustables.",7:"Osito de felpa muy suave, perfecto para regalar.",8:"Conejo de peluche con orejas largas y relleno suave.",9:"Gafas de marco liviano y lentes oscuros, un básico para cualquier look.",10:"Set de tres collares delicados con dijes de estrella.",11:"Caja de regalo armada con sorpresas seleccionadas.",12:"Vela aromática con notas dulces para ambientar tu espacio."};
+const V0={1:["Tonos cálidos","Tonos fríos"],2:["Nude","Rosa","Rojo"],3:["Durazno","Rosa"],4:["Lila","Negro","Beige"],5:["Rosa","Crema"],7:["Beige","Café","Blanco"],9:["Negro","Carey"],11:["Pequeña","Mediana","Grande"],12:["Vainilla","Frutos rojos"]};
+const P0=[
+{id:1,n:"Paleta Aurora 12 tonos",c:"maquillaje",p:129,e:"🎨",f:1},
+{id:2,n:"Labial Satín Nude",c:"maquillaje",p:59,o:79,e:"💋",w:1},
+{id:3,n:"Rubor Cloud en crema",c:"maquillaje",p:69,e:"🌸",nw:1,x:1},
+{id:4,n:"Mochila Urban Lila",c:"mochilas",p:259,e:"🎒",f:1},
+{id:5,n:"Mini mochila Orbit",c:"mochilas",p:189,o:239,e:"👜",w:1},
+{id:6,n:"Mochila Capibara café",c:"peluches",p:179,e:"🦫",f:1,nw:1},
+{id:7,n:"Peluche Osito Cósmico",c:"peluches",p:99,e:"🧸",f:1},
+{id:8,n:"Peluche Conejo Nube",c:"peluches",p:85,o:110,e:"🐰",w:1,x:1},
+{id:9,n:"Gafas Lunar",c:"accesorios",p:79,e:"🕶️",nw:1},
+{id:10,n:"Set de collares Estrella",c:"accesorios",p:65,e:"✨",f:1},
+{id:11,n:"Caja regalo Sorpresa",c:"regalos",p:149,e:"🎁",f:1},
+{id:12,n:"Vela aromática Galaxia",c:"regalos",p:55,o:70,e:"🕯️",nw:1,w:1}];
+const bs=n=>"Bs "+n.toLocaleString("es-BO");P0.forEach(p=>{p.d=D0[p.id];p.v=V0[p.id]||[]});
+const Photo=({p})=><div className={"ph"+(p.x?" sold":"")} style={{background:`linear-gradient(145deg,${T[p.c][0]},${T[p.c][1]})`}}>{p.img?<img src={p.img} alt={p.n} style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",zIndex:1}}/>:<span>{p.e}</span>}{p.x?<div className="tag x">Agotado</div>:p.o?<div className="tag o">-{Math.round(100-p.p/p.o*100)}%</div>:p.nw&&<div className="tag">Nuevo</div>}</div>;
+const Card=({p,add,i})=><div className="card" style={{animationDelay:i*50+"ms"}}><div onClick={()=>window.__det(p.id)} style={{cursor:"pointer"}}><Photo p={p}/></div><div className="ci"><small>{N[p.c]}</small><h3 onClick={()=>window.__det(p.id)} style={{cursor:"pointer"}}>{p.n}</h3><div className="pr"><div><b>{bs(p.p)}</b>{p.o&&<s>{bs(p.o)}</s>}</div><button className="add" disabled={!!p.x} aria-label={p.x?"Agotado":"Agregar"} onClick={()=>p.v&&p.v.length?window.__det(p.id):add(p)}>{p.x?"×":"+"}</button></div></div></div>;
+const hs=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("cx"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const E0={n:"",p:"",o:"",c:"maquillaje",e:"🎁",f:0,nw:0,x:0,img:""};
+function Admin({P,setP,P0,cfg,setCfg,close}){
+const [ok,setOk]=useState(false),[pw,setPw]=useState(""),[err,setErr]=useState(""),[ed,setEd]=useState(null),[del,setDel]=useState(0),[tab,setTab]=useState("prod"),[fq,setFq]=useState(""),[fc,setFc]=useState("todo"),[np,setNp]=useState(""),[msg,setMsg]=useState("");
+let saved=null;try{saved=localStorage.getItem("cxpw2")}catch(e){}
+const login=async()=>{const h=await hs(pw);const ref=saved||await hs("8011");if(h===ref)setOk(true);else setErr("Contraseña incorrecta")};
+const up=(k,v)=>setEd(d=>({...d,[k]:v}));
+const pick=f=>{if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);setEd(d=>{const l=[...(d.imgs||(d.img?[d.img]:[])),c.toDataURL("image/jpeg",.8)];return {...d,imgs:l,img:l[0]}})};im.src=r.result};r.readAsDataURL(f)};
+const save=()=>{if(!ed.n.trim()||!(+ed.p>0))return;const q={...ed,n:ed.n.trim(),p:+ed.p,o:+ed.o>+ed.p?+ed.o:undefined,s:ed.s===""||ed.s===undefined?undefined:+ed.s,v:(Array.isArray(ed.v)?ed.v:String(ed.v||"").split(",")).map(s=>s.trim()).filter(Boolean)};if(q.s!==undefined&&q.s<=0)q.x=1;setP(l=>ed.id?l.map(p=>p.id===ed.id?q:p):[...l,{...q,id:Date.now()}]);setEd(null)};
+const tg=id=>setP(l=>l.map(p=>p.id===id?{...p,x:p.x?0:1}:p));
+const rm=id=>{if(del===id){setP(l=>l.filter(p=>p.id!==id));setDel(0)}else setDel(id)};
+if(!ok)return <div className="adm"><div className="in" style={{maxWidth:380,paddingTop:60}}><h2 className="serif">Acceso administrador</h2><p style={{color:"var(--mute)",fontSize:14,lineHeight:1.5}}>Ingresa tu contraseña para gestionar la tienda.</p><input className="fi" type="password" placeholder="Contraseña" value={pw} onChange={e=>{setPw(e.target.value);setErr("")}} onKeyDown={e=>e.key==="Enter"&&login()}/><button className="btn" style={{width:"100%"}} onClick={login}>Entrar</button>{err&&<p style={{color:"#d6336c",fontSize:13}}>{err}</p>}<p style={{textAlign:"center"}}><button className="sm" onClick={close}>Cancelar</button></p></div></div>;
+if(ed)return <div className="adm"><div className="in"><h2 className="serif">{ed.id?"Editar producto":"Nuevo producto"}</h2>
+<div className="ph" style={{borderRadius:20,maxWidth:200,background:`linear-gradient(145deg,${T[ed.c][0]},${T[ed.c][1]})`}}>{ed.img?<img src={ed.img} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",zIndex:1}}/>:<span>{ed.e}</span>}</div>
+<div style={{display:"flex",gap:8,margin:"10px 0",flexWrap:"wrap",alignItems:"center"}}><label className="sm" style={{display:"grid",placeItems:"center",cursor:"pointer"}}>📷 Subir imágenes<input type="file" accept="image/*" multiple hidden onChange={e=>[...e.target.files].forEach(f=>pick(f))}/></label>{(ed.imgs||(ed.img?[ed.img]:[])).map((s,i)=><div key={i} style={{position:"relative"}}><img src={s} alt="" style={{width:44,height:44,objectFit:"cover",borderRadius:10}}/><button className="sm d" style={{position:"absolute",top:-6,right:-6,width:20,height:20,padding:0,borderRadius:10}} onClick={()=>setEd(d=>{const l=(d.imgs||[d.img]).filter((_,j)=>j!==i);return {...d,imgs:l,img:l[0]||""}})}>✕</button></div>)}</div>
+<span className="lb">Nombre</span><input className="fi" value={ed.n} onChange={e=>up("n",e.target.value)}/>
+<div style={{display:"flex",gap:10}}><div style={{flex:1}}><span className="lb">Precio (Bs)</span><input className="fi" type="number" inputMode="decimal" value={ed.p} onChange={e=>up("p",e.target.value)}/></div><div style={{flex:1}}><span className="lb">Precio anterior (oferta)</span><input className="fi" type="number" inputMode="decimal" value={ed.o||""} onChange={e=>up("o",e.target.value)}/></div></div>
+<span className="lb">Categoría</span><select className="fi" value={ed.c} onChange={e=>up("c",e.target.value)}>{CATS.map(c=><option key={c[0]} value={c[0]}>{c[1]}</option>)}</select>
+<span className="lb">Descripción</span><textarea className="fi" style={{height:90,padding:10}} value={ed.d||""} onChange={e=>up("d",e.target.value)}/>
+<span className="lb">Variantes (separadas por coma)</span><input className="fi" placeholder="Rosa, Negro, Beige" value={Array.isArray(ed.v)?ed.v.join(", "):ed.v||""} onChange={e=>up("v",e.target.value)}/>
+<span className="lb">Existencias (unidades; 0 = agotado)</span><input className="fi" type="number" inputMode="numeric" value={ed.s??""} onChange={e=>up("s",e.target.value)}/>
+<span className="lb">Emoji (si no hay imagen)</span><input className="fi" value={ed.e} onChange={e=>up("e",e.target.value)}/>
+<div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:18}}>{[["x","Agotado"],["f","Destacado"],["nw","Nuevo"]].map(k=><button key={k[0]} className={"sm"+(ed[k[0]]?" on":"")} onClick={()=>up(k[0],ed[k[0]]?0:1)}>{k[1]}</button>)}</div>
+<div style={{display:"flex",gap:10}}><button className="btn" style={{flex:1}} onClick={save}>Guardar</button><button className="btn g" onClick={()=>setEd(null)}>Cancelar</button></div></div></div>;
+return <div className="adm"><div className="in"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,marginBottom:6}}><h2 className="serif" style={{margin:0}}>Administrador</h2><button className="sm" onClick={close}>Salir</button></div>
+<p style={{color:"var(--mute)",fontSize:13,lineHeight:1.5}}>Los cambios se guardan solo en este navegador y dispositivo.</p>
+<div className="stats">{[["Productos",P.length],["Agotados",P.filter(p=>p.x).length],["En oferta",P.filter(p=>p.o).length],["Valor inventario",bs(P.reduce((s,p)=>s+p.p*(+p.s||0),0))]].map(s=><div key={s[0]} className="stat"><b>{s[1]}</b><span>{s[0]}</span></div>)}</div>
+<div style={{display:"flex",gap:8,marginBottom:14}}>{[["prod","Productos"],["ajustes","Ajustes"]].map(t=><button key={t[0]} className={"sm"+(tab===t[0]?" on":"")} onClick={()=>setTab(t[0])}>{t[1]}</button>)}</div>
+{tab==="ajustes"?<div>
+<span className="lb">Número de WhatsApp (con código de país, sin +)</span><input className="fi" inputMode="numeric" placeholder="59171234567" value={cfg.wa} onChange={e=>setCfg({...cfg,wa:e.target.value.replace(/\D/g,"")})}/>
+<span className="lb">Mensaje de anuncio superior</span><input className="fi" value={cfg.ann} onChange={e=>setCfg({...cfg,ann:e.target.value})}/>
+<span className="lb">Cambiar contraseña</span><div style={{display:"flex",gap:8}}><input className="fi" type="password" placeholder="Nueva contraseña" value={np} onChange={e=>setNp(e.target.value)} style={{margin:0}}/><button className="sm" onClick={async()=>{if(np.length<4){setMsg("Mínimo 4 caracteres");return}try{localStorage.setItem("cxpw2",await hs(np))}catch(e){}setNp("");setMsg("Contraseña actualizada")}}>Guardar</button></div>
+{msg&&<p style={{fontSize:13,color:"var(--acc)"}}>{msg}</p>}
+<button className="sm d" style={{marginTop:14}} onClick={()=>{if(msg==="¿Restaurar? Toca otra vez"){setP(P0);setMsg("Ejemplos restaurados")}else setMsg("¿Restaurar? Toca otra vez")}}>Restaurar productos de ejemplo</button></div>
+:<>
+<div style={{display:"flex",gap:8,marginBottom:12}}><button className="btn" style={{height:42}} onClick={()=>setEd({...E0})}>+ Agregar producto</button></div>
+<input className="fi" placeholder="Buscar en administración" value={fq} onChange={e=>setFq(e.target.value)}/>
+<div className="chips">{[["todo","Todo"],...CATS.map(c=>[c[0],c[1]]),["agot","Agotados"]].map(c=><button key={c[0]} className={"chip"+(fc===c[0]?" on":"")} onClick={()=>setFc(c[0])}>{c[1]}</button>)}</div>
+{P.filter(p=>p.n.toLowerCase().includes(fq.toLowerCase())&&(fc==="todo"||(fc==="agot"?p.x:p.c===fc))).map(p=><div className="row" key={p.id}><div className="th" style={{background:`linear-gradient(145deg,${T[p.c][0]},${T[p.c][1]})`,position:"relative",overflow:"hidden"}}>{p.img?<img src={p.img} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:p.e}</div><div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:600}}>{p.n}</div><div style={{fontSize:12,color:"var(--mute)"}}>{N[p.c]} · {bs(p.p)}{p.s!==undefined&&p.s!==""?` · Stock ${p.s}`:""}{p.x?" · Agotado":""}</div><div style={{display:"flex",gap:6,marginTop:8,flexWrap:"wrap"}}><button className={"sm"+(p.x?" on":"")} onClick={()=>tg(p.id)}>{p.x?"Marcar disponible":"Marcar agotado"}</button><button className="sm" onClick={()=>setEd({...E0,...p})}>Editar</button><button className="sm" onClick={()=>setP(l=>[...l,{...p,id:Date.now()+1,n:p.n+" (copia)"}])}>Duplicar</button><button className="sm d" onClick={()=>rm(p.id)}>{del===p.id?"¿Seguro? Tocar otra vez":"Eliminar"}</button></div></div></div>)}</>}</div></div>}
+function Detail({p,add,close}){
+const vs=Array.isArray(p.v)?p.v:[];const gal=p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);const [k,setK]=useState(0),[v,setV]=useState(vs[0]||""),[n,setN]=useState(1);
+return <div className="adm"><div className="in"><button className="sm" onClick={close}>← Volver</button>
+<div className="det" style={{marginTop:14}}><div><div className="card" style={{animation:"none"}}><Photo p={{...p,img:gal[k]}}/></div>{gal.length>1&&<div style={{display:"flex",gap:8,marginTop:10,overflowX:"auto"}}>{gal.map((s,i)=><img key={i} src={s} alt="" onClick={()=>setK(i)} style={{width:60,height:60,objectFit:"cover",borderRadius:12,cursor:"pointer",flex:"none",border:i===k?"2px solid var(--acc)":"2px solid transparent"}}/>)}</div>}</div>
+<div><small className="lb" style={{textTransform:"uppercase",letterSpacing:".08em"}}>{N[p.c]}</small><h2 className="serif" style={{fontSize:32,margin:"6px 0"}}>{p.n}</h2>
+<div style={{fontSize:24,fontWeight:700}}>{bs(p.p)}{p.o&&<s style={{fontSize:15,color:"var(--mute)",marginLeft:8,fontWeight:400}}>{bs(p.o)}</s>}</div>
+<p style={{color:"var(--mute)",lineHeight:1.6}}>{p.d||"Sin descripción todavía."}</p>
+{vs.length>0&&<><span className="lb">Variante: <b style={{color:"var(--ink)"}}>{v}</b></span><div className="chips" style={{marginTop:8}}>{vs.map(x=><button key={x} className={"chip"+(v===x?" on":"")} onClick={()=>setV(x)}>{x}</button>)}</div></>}
+<div className="qt" style={{margin:"10px 0 18px"}}><button onClick={()=>setN(Math.max(1,n-1))}>−</button><b>{n}</b><button onClick={()=>setN(n+1)}>+</button></div>
+<button className="btn" style={{width:"100%"}} disabled={!!p.x} onClick={()=>{add(p,v,n);close()}}>{p.x?"Agotado":`Agregar al carrito · ${bs(p.p*n)}`}</button></div></div></div></div>}
+function App(){
+const [cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.getItem("cx"))||{}}catch(e){return {}}});
+const [P,setP]=useState(()=>{try{const s=JSON.parse(localStorage.getItem("cxp"));return s?s.map(p=>({d:D0[p.id],v:V0[p.id]||[],...p})):P0}catch(e){return P0}});useEffect(()=>{try{localStorage.setItem("cxp",JSON.stringify(P))}catch(e){}},[P]);const [cfg,setCfg]=useState(()=>{const d={wa:"59162810462",ann:"Envíos a todo el país · Precios de ejemplo"};try{return {...d,...JSON.parse(localStorage.getItem("cxc"))}}catch(e){return d}});useEffect(()=>{try{localStorage.setItem("cxc",JSON.stringify(cfg))}catch(e){}},[cfg]);const [pay,setPay]=useState("efectivo");const [det,setDet]=useState(0);window.__det=setDet;const [adm,setAdm]=useState(false),[open,setOpen]=useState(false),[q,setQ]=useState(""),[cat,setCat]=useState("todo"),[sort,setSort]=useState("rel"),[toast,setToast]=useState("");
+useEffect(()=>{try{localStorage.setItem("cx",JSON.stringify(cart))}catch(e){}},[cart]);
+const add=(p,v="",n=1)=>{if(p.x)return;setCart(c=>({...c,[p.id+"|"+v]:(c[p.id+"|"+v]||0)+n}));setToast(p.n+" agregado");clearTimeout(window.__t);window.__t=setTimeout(()=>setToast(""),1500)};
+const chg=(id,d)=>setCart(c=>{const n=(c[id]||0)+d;const x={...c};if(n<=0)delete x[id];else x[id]=n;return x});
+const items=Object.entries(cart).map(([k,q])=>{const [id,v]=k.split("|");const p=P.find(x=>String(x.id)===id);return p&&{p,v:v||"",q,k}}).filter(Boolean);const count=items.reduce((s,i)=>s+i.q,0),total=items.reduce((s,i)=>s+i.q*i.p.p,0);
+const list=useMemo(()=>{let l=P.filter(p=>(cat==="todo"||p.c===cat)&&p.n.toLowerCase().includes(q.toLowerCase()));if(sort==="lo")l=[...l].sort((a,b)=>a.p-b.p);if(sort==="hi")l=[...l].sort((a,b)=>b.p-a.p);return l},[q,cat,sort,P]);
+const go=id=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+const pickCat=k=>{setCat(k);setTimeout(()=>go("catalogo"),50)};
+const wa="https://wa.me/"+(cfg.wa||"59162810462")+"?text="+encodeURIComponent("Hola, quiero pedir:\n"+items.map(({p,v,q})=>`• ${q}x ${p.n}${v?" ("+v+")":""} — ${bs(p.p*q)}`).join("\n")+"\nTotal: "+bs(total)+"\n"+(pay==="qr"?"Pago: QR. ¿Me envían el código QR para pagar?":"Pago: efectivo. ¿Coordinamos la entrega y el pago en efectivo?"));
+const sec=(t,s,l)=><section><div className="wrap"><div className="sh"><h2 className="serif">{t}</h2><span>{s}</span></div><div className="grid">{l.map((p,i)=><Card key={p.id} p={p} add={add} i={i}/>)}</div></div></section>;
+return <>
+{cfg.ann&&<div className="ann">{cfg.ann}</div>}<nav><div className="bar"><div className="logo">COSM<i>I</i>X</div>
+<label className="search">🔍<input placeholder="Buscar productos" value={q} onChange={e=>{setQ(e.target.value);if(e.target.value)go("catalogo")}}/></label>
+<button className="ib" aria-label="Carrito" onClick={()=>setOpen(true)}>🛍️{count>0&&<span className="bd">{count}</span>}</button></div></nav>
+<header className="hero"><div><span className="pill">✦ Colección ejemplo · Temporada nueva</span>
+<h1 className="serif">Un mundo<br/>de cosas.</h1><p>Maquillaje, mochilas, peluches y regalos elegidos para sorprender. Todo en un solo lugar, con envío a todo el país.</p>
+<div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:22}}><button className="btn" onClick={()=>go("catalogo")}>Ver catálogo →</button><button className="btn g" onClick={()=>go("ofertas")}>Ofertas</button></div></div>
+<div className="stage"><div className="orb a">🧸</div><div className="orb b">💄</div><div className="orb c">🎒</div></div></header>
+<section><div className="wrap"><div className="sh"><h2 className="serif">Compra por categoría</h2><span>5 mundos</span></div>
+<div className="cats">{CATS.map(c=><button key={c[0]} className="cat" style={{background:`linear-gradient(160deg,${c[3][0]},${c[3][1]})`}} onClick={()=>pickCat(c[0])}><span className="em">{c[2]}</span><div className="gl"><span>{c[1]}</span><span>→</span></div></button>)}</div></div></section>
+{sec("Destacados","Los favoritos de COSMIX",P.filter(p=>p.f).slice(0,4))}
+{sec("Nuevos productos","Recién llegados",P.filter(p=>p.nw))}
+<div id="ofertas">{sec("Ofertas especiales","Por tiempo limitado",P.filter(p=>p.o))}</div>
+<section><div className="wrap"><div className="sh"><h2 className="serif">Novedades</h2><span>Lo que viene</span></div><div className="news">
+{[["Drop de invierno","Peluches de edición limitada con empaque de regalo.","#e8e6ff"],["Ritual de belleza","Tonos suaves para el día a día, sin complicaciones.","#ffe9e0"],["Regala con estilo","Cajas armadas a tu medida, listas para entregar.","#dff5ec"]].map(n=><div key={n[0]} className="nw" style={{background:n[2]}}><div><h3 className="serif" style={{color:"#14161f"}}>{n[0]}</h3><p>{n[1]}</p></div><b style={{color:"#14161f",fontSize:13}}>Próximamente →</b></div>)}</div></div></section>
+<section id="catalogo"><div className="wrap"><div className="sh"><h2 className="serif">Catálogo</h2>
+<select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Ordenar"><option value="rel">Relevancia</option><option value="lo">Menor precio</option><option value="hi">Mayor precio</option></select></div>
+<div className="chips">{[["todo","Todo"],...CATS.map(c=>[c[0],c[1]])].map(c=><button key={c[0]} className={"chip"+(cat===c[0]?" on":"")} onClick={()=>setCat(c[0])}>{c[1]}</button>)}</div>
+{list.length?<div className="grid">{list.map((p,i)=><Card key={p.id+cat+q+sort} p={p} add={add} i={i}/>)}</div>:<p style={{color:"var(--mute)"}}>No encontramos productos con “{q}”.</p>}</div></section>
+<footer><div className="wrap"><div className="fg"><div><div className="logo" style={{fontSize:24}}>COSM<i>I</i>X</div><p style={{opacity:.7,fontSize:14,maxWidth:300}}>Un mundo de cosas.</p></div>
+<div><h4>Tienda</h4>{CATS.map(c=><a key={c[0]} href="#catalogo" onClick={()=>setCat(c[0])}>{c[1]}</a>)}</div><div><h4>Ayuda</h4><a href="#catalogo">Envíos</a><a href="#catalogo">Cambios</a><a href="#catalogo">Contacto</a></div><div><h4>Síguenos</h4><a href="#catalogo">Instagram</a><a href="#catalogo">TikTok</a><a href="#catalogo">WhatsApp</a><a href="#admin" onClick={e=>{e.preventDefault();setAdm(true)}} style={{marginTop:14,opacity:.5}}>🔒 Administrador</a></div></div>
+<div className="dm" style={{color:"inherit",opacity:.6,marginTop:20}}>Vista previa · productos y precios de ejemplo en bolivianos · © COSMIX</div></div></footer>
+{adm&&<Admin P={P} setP={setP} P0={P0} cfg={cfg} setCfg={setCfg} close={()=>setAdm(false)}/>}
+{det>0&&P.find(x=>x.id===det)&&<Detail key={det} p={P.find(x=>x.id===det)} add={add} close={()=>setDet(0)}/>}
+{toast&&<div className="toast">{toast}</div>}
+{open&&<><div className="veil" onClick={()=>setOpen(false)}/><aside className="dr"><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}><h2 className="serif" style={{margin:0}}>Tu carrito</h2><button className="ib" aria-label="Cerrar" onClick={()=>setOpen(false)}>✕</button></div>
+<div style={{flex:1,overflowY:"auto"}}>{items.length?items.map(({p,v,q,k})=><div className="row" key={k}><div className="th" style={{background:`linear-gradient(145deg,${T[p.c][0]},${T[p.c][1]})`}}>{p.e}</div><div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:600}}>{p.n}</div><div style={{fontSize:13,color:"var(--mute)"}}>{bs(p.p)}{v?" · "+v:""}</div><div className="qt"><button onClick={()=>chg(k,-1)}>−</button><b>{q}</b><button onClick={()=>chg(k,1)}>+</button></div></div><div style={{textAlign:"right"}}><b>{bs(p.p*q)}</b><br/><button aria-label="Eliminar" onClick={()=>chg(k,-999)} style={{marginTop:8}}>🗑️</button></div></div>):<p style={{color:"var(--mute)",textAlign:"center",marginTop:60}}>Tu carrito está vacío.<br/>Agrega algo que te guste ✨</p>}</div>
+{items.length>0&&<div style={{paddingTop:12,borderTop:"1px solid var(--line)"}}><div style={{display:"flex",justifyContent:"space-between",fontSize:18,marginBottom:12}}><span>Total</span><b>{bs(total)}</b></div><div style={{display:"flex",gap:8,marginBottom:10}}>{[["efectivo","💵 Efectivo"],["qr","📱 QR"]].map(o=><button key={o[0]} className={"chip"+(pay===o[0]?" on":"")} style={{flex:1}} onClick={()=>setPay(o[0])}>{o[1]}</button>)}</div><a className="btn" style={{width:"100%",textDecoration:"none",background:"#16a34a",color:"#fff"}} href={wa} target="_blank" rel="noopener">Pedir por WhatsApp</a><div className="dm">Pago: {pay==="qr"?"QR":"efectivo"} · el pedido se envía por WhatsApp</div></div>}</aside></>}
+</>}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
