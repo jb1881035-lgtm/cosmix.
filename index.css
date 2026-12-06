@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{margin:0;min-height:100vh;color:#f3e8ff;font-family:system-ui,-apple-system,"Segoe UI","Apple Color Emoji","Noto Color Emoji",sans-serif;background:linear-gradient(160deg,#2b1745,#150c2a 50%,#2a1f5c) fixed;overflow-x:hidden;padding-top:env(safe-area-inset-top)}
+@layer components{
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);border-radius:22px}
+.btn{@apply glass px-4 py-2 rounded-full font-semibold text-sm active:scale-95 transition cursor-pointer disabled:opacity-40}
+.chip{@apply btn px-3 py-1.5 whitespace-nowrap flex-none}
+.sel{@apply bg-gradient-to-r from-pink-400 to-violet-400 text-white border-transparent}
+.inp{@apply w-full rounded-2xl px-3 py-2.5 bg-white/10 border border-white/25 outline-none text-sm text-purple-50 placeholder:text-purple-200/70}
+}
