@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COSMIX · Vista previa</title>
+<style>
+:root{--bg:#080817;--p:#782BFF;--b:#168CFF;--r:#FF63D8;--w:#fff;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--mut:rgba(255,255,255,.66);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--w);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 18s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:var(--p);top:-80px;left:-80px}
+.b2{width:300px;height:300px;background:var(--b);bottom:10%;right:-90px;animation-delay:-6s}
+.b3{width:240px;height:240px;background:var(--r);top:45%;left:30%;opacity:.28;animation-delay:-11s}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.15)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.5)}}
+.glass{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;margin:8px 10px;border-radius:20px}
+.logo{font-weight:800;letter-spacing:.18em;font-size:18px;background:linear-gradient(90deg,var(--b),var(--p),var(--r),var(--b));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200%}}
+nav{display:none;gap:16px;margin-left:16px;font-size:14px;color:var(--mut)}
+nav a{color:inherit;text-decoration:none}nav a:hover{color:#fff}
+@media(min-width:760px){nav{display:flex}}
+.search{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;color:#fff;padding:9px 12px;font-size:14px;outline:none}
+.search:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(22,140,255,.25)}
+.btn{border:1px solid var(--line);background:linear-gradient(135deg,rgba(120,43,255,.55),rgba(22,140,255,.45));color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 0 22px rgba(120,43,255,.55)}.btn:active{transform:scale(.95)}
+.btn.ghost{background:var(--glass)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+#cartBtn{position:relative;padding:9px 12px}
+#cnt{position:absolute;top:-6px;right:-6px;background:var(--r);color:#080817;font-size:11px;font-weight:800;border-radius:10px;min-width:19px;height:19px;display:grid;place-items:center}
+.bump{animation:bp .4s}@keyframes bp{40%{transform:scale(1.5)}}
+main{max-width:1100px;margin:0 auto;padding:0 14px 60px}
+.hero{padding:34px 20px;margin-top:8px;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,9vw,64px);line-height:1.05;margin:10px 0}
+.hero h1 span{background:linear-gradient(90deg,var(--b),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:480px;margin:0 auto 20px}
+.hero .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+h2{font-size:22px;margin:34px 0 12px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;padding:9px 16px;border-radius:30px;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:14px;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--p),var(--r));border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{padding:10px;display:flex;flex-direction:column;gap:7px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.35)}
+.art{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:62px;position:relative;overflow:hidden;transition:background .5s}
+.art i{font-style:normal;transition:transform .5s}.card:hover .art i{transform:scale(1.15) rotate(-4deg)}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,23,.5);color:#fff;font-size:16px;cursor:pointer}
+.fav.on{color:var(--r)}.fav.pop{animation:bp .4s}
+.tag{position:absolute;left:8px;top:8px;background:rgba(8,8,23,.7);border:1px solid var(--r);color:var(--r);font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 12px var(--r)}}
+.card.out .art{filter:grayscale(.85) brightness(.7)}
+.name{font-weight:600;font-size:15px}
+.pr{font-weight:800}.old{color:var(--mut);text-decoration:line-through;font-size:12px;margin-left:6px;font-weight:400}
+.sw{display:flex;gap:7px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);cursor:pointer;position:relative;transition:transform .2s}
+.dot.on{border-color:#fff;transform:scale(1.15)}
+.dot.x::after{content:"";position:absolute;inset:3px;background:linear-gradient(135deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%)}
+.st{font-size:12px;color:var(--mut)}.ok{color:#5CFFB0}.no{color:var(--r);font-weight:700}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rev.in{opacity:1;transform:none}
+.offer{padding:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,99,216,.18),rgba(120,43,255,.18))}
+.demo{margin-top:28px;padding:16px}
+.demo p{color:var(--mut);font-size:13px;margin-bottom:10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 14px}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:40;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:16px;border-radius:24px 0 0 24px;background:rgba(14,12,40,.85)}
+aside.on{transform:none}
+.items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.it{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;background:var(--glass);transition:.3s}
+.it.gone{opacity:0;transform:translateX(40px)}
+.it .art{width:54px;aspect-ratio:1;font-size:26px;flex:none}
+.it .inf{flex:1;font-size:13px}.q{display:flex;align-items:center;gap:8px}
+.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--glass);color:#fff;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;padding:11px 18px;border-radius:30px;z-index:50;font-size:14px;transition:.35s;max-width:90vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.modal{position:fixed;left:50%;top:50%;width:min(420px,92vw);max-height:85vh;overflow-y:auto;transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:.3s;z-index:45;padding:18px;background:rgba(14,12,40,.92)}.modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+#astats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}#astats>div{padding:12px;text-align:center;font-size:20px}
+.pay{display:flex;gap:8px;margin-bottom:10px}.pay label{flex:1;text-align:center;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:14px;transition:.2s}.pay input{display:none}.pay label:has(input:checked){background:linear-gradient(135deg,var(--p),var(--r));border-color:transparent}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style></head><body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div id="stars"></div></div>
+
+<header class="glass">
+<span class="logo">COSMIX</span>
+<nav><a href="#top">Inicio</a><a href="#prod">Productos</a><a href="#cats">Categorías</a><a href="#ofertas">Ofertas</a><a href="#nos">Nosotros</a><a href="#nos">Contacto</a></nav>
+<input id="q" class="search" placeholder="Buscar…" aria-label="Buscar">
+<button id="cartBtn" class="btn ghost" aria-label="Carrito">🛍<span id="cnt">0</span></button>
+</header>
+
+<main id="top">
+<section class="hero glass rev">
+<div style="font-size:13px;letter-spacing:.2em;color:var(--mut)">NUEVA COLECCIÓN</div>
+<h1>Moda, estilo y <span>ternura</span> en un solo lugar</h1>
+<p>Mochilas, peluches, ropa y regalos con identidad propia.</p>
+<div class="row"><a class="btn" href="#prod" style="text-decoration:none">Comprar ahora</a><a class="btn ghost" href="#prod" style="text-decoration:none">Explorar productos</a></div>
+</section>
+
+<h2 id="cats" class="rev">Categorías</h2>
+<div class="cats rev" id="chips"></div>
+
+<h2 id="prod" class="rev">Productos destacados</h2>
+<div class="grid" id="grid"></div>
+
+<h2 id="ofertas" class="rev">Ofertas</h2>
+<div class="offer glass rev"><div><b style="font-size:18px">Hasta 20% en peluches</b><div class="st">Precios y stock en vivo cuando conectemos Supabase.</div></div><a class="btn" href="#prod" style="text-decoration:none">Ver ofertas</a></div>
+
+<div class="demo glass rev">
+<p><b>Prueba de la animación de “agotado”.</b> En la tienda real, esto lo hará el administrador y se verá en todos los celulares a la vez. Aquí es solo una demostración visual en esta pantalla.</p>
+<button class="btn" id="demoBtn">Agotar/reponer Kuromi morada</button>
+</div>
+</main>
+
+<footer id="nos">COSMIX · WhatsApp · Redes · Políticas · Preguntas frecuentes · <a href="#" id="adm" style="color:var(--b)">Admin</a><br>Vista previa de diseño. Productos de demostración.</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="glass" id="cart">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Tu carrito</b><button class="btn ghost" id="close">✕</button></div>
+<div class="items" id="items"></div>
+<div class="st" style="margin-bottom:6px">¿Cómo quieres pagar?</div>
+<div class="pay"><label><input type="radio" name="pay" value="Efectivo" checked>💵 Efectivo</label><label><input type="radio" name="pay" value="QR">📱 QR</label></div>
+<div class="total"><span>Total</span><span id="tot">Bs 0</span></div>
+<button class="btn" id="wa">Confirmar por WhatsApp</button>
+</aside>
+<div class="modal glass" id="amodal">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Administrador</b><button class="btn ghost" id="aclose">✕</button></div>
+<div id="alog"><p class="st" style="margin:12px 0">Ingresa la contraseña para continuar.</p><input id="pw" type="password" inputmode="numeric" class="search" style="width:100%;margin-bottom:10px" placeholder="Contraseña"><button class="btn" id="login" style="width:100%">Entrar</button></div>
+<div id="apanel" style="display:none"><div id="astats"></div><div class="st" style="margin-bottom:8px">Inventario por variante</div><div class="items" id="alist" style="max-height:40vh"></div><p class="st">Vista previa: en la tienda real el acceso usará Supabase Auth y los cambios llegarán a todos los celulares.</p></div>
+</div>
+<div class="toast glass" id="toast"></div>
+
+<script>
+const P=[
+{id:1,n:"Mochila Kuromi",cat:"Mochilas",pr:180,old:220,e:"🎒",v:[{n:"Morado",c:"#782BFF",s:5},{n:"Negro",c:"#1b1b2e",s:0},{n:"Rosa",c:"#FF63D8",s:3},{n:"Azul",c:"#168CFF",s:2}]},
+{id:2,n:"Peluche Capibara",cat:"Peluches",pr:95,old:null,e:"🦫",v:[{n:"Café",c:"#9a6a3a",s:8},{n:"Beige",c:"#d8bf9a",s:4}]},
+{id:3,n:"Hoodie Cosmos",cat:"Ropa",pr:210,old:260,e:"🧥",v:[{n:"Talla S",c:"#3b2a8a",s:2},{n:"Talla M",c:"#4a35a8",s:0},{n:"Talla L",c:"#5a45c8",s:6}]},
+{id:4,n:"Set de regalo estelar",cat:"Regalos",pr:120,old:null,e:"🎁",v:[{n:"Único",c:"#FF63D8",s:7}]},
+{id:5,n:"Llavero luna",cat:"Accesorios",pr:35,old:50,e:"🌙",v:[{n:"Azul",c:"#168CFF",s:12},{n:"Rosa",c:"#FF63D8",s:0}]}];
+const sel={},fav={},cart=[];let cat="Todas",term="";
+const $=s=>document.querySelector(s),bs=n=>"Bs "+n;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+const cats=["Todas","Mochilas","Peluches","Ropa","Regalos","Accesorios","Ofertas"];
+function chips(){$("#chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+$("#chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;chips();grid()}};
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();grid()};
+function vis(p){const v=p.v[sel[p.id]||0];return v}
+function grid(){
+const L=P.filter(p=>(cat=="Todas"||p.cat==cat||(cat=="Ofertas"&&p.old))&&p.n.toLowerCase().includes(term));
+$("#grid").innerHTML=L.length?L.map(p=>{const i=sel[p.id]||0,v=p.v[i],out=v.s<=0;
+return `<div class="card glass ${out?"out":""}" data-id="${p.id}">
+<div class="art" style="background:linear-gradient(135deg,${v.c},#080817)"><i>${p.e}</i>${out?'<span class="tag">AGOTADA</span>':""}<button class="fav ${fav[p.id]?"on":""}" data-a="fav">${fav[p.id]?"♥":"♡"}</button></div>
+<div class="name">${p.n}</div>
+<div><span class="pr">${bs(p.pr)}</span>${p.old?`<span class="old">${bs(p.old)}</span>`:""}</div>
+<div class="sw">${p.v.map((x,k)=>`<span class="dot ${k==i?"on":""} ${x.s<=0?"x":""}" data-a="v" data-k="${k}" title="${x.n}" style="background:${x.c}"></span>`).join("")}</div>
+<div class="st">${v.n} · ${out?'<span class="no">Agotada</span>':`<span class="ok">Disponible (${v.s})</span>`}</div>
+<button class="btn" data-a="add" ${out?"disabled":""}>${out?"No disponible":"Agregar al carrito"}</button></div>`}).join(""):'<p class="st">No hay resultados.</p>'}
+$("#grid").onclick=e=>{const c=e.target.closest(".card");if(!c)return;const p=P.find(x=>x.id==c.dataset.id),a=e.target.dataset.a;
+if(a=="v"){sel[p.id]=+e.target.dataset.k;grid()}
+else if(a=="fav"){fav[p.id]=!fav[p.id];grid();const b=document.querySelector(`[data-id="${p.id}"] .fav`);b.classList.add("pop")}
+else if(a=="add"){add(p)}};
+function add(p){const i=sel[p.id]||0,v=p.v[i];if(v.s<=0)return toast("Variante agotada");
+const k=cart.find(x=>x.id==p.id&&x.i==i);const q=k?k.q:0;if(q+1>v.s)return toast("Solo quedan "+v.s+" unidades");
+k?k.q++:cart.push({id:p.id,i,q:1});draw();const c=$("#cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");toast(p.n+" agregado")}
+function draw(){const n=cart.reduce((a,b)=>a+b.q,0);$("#cnt").textContent=n;let t=0;
+$("#items").innerHTML=cart.length?cart.map((x,j)=>{const p=P.find(y=>y.id==x.id),v=p.v[x.i];t+=p.pr*x.q;
+return `<div class="it"><div class="art" style="background:${v.c}"><i>${p.e}</i></div><div class="inf"><b>${p.n}</b><br><span class="st">${v.n} · ${bs(p.pr)}</span></div><div class="q"><button data-j="${j}" data-d="-1">−</button>${x.q}<button data-j="${j}" data-d="1">+</button></div></div>`}).join(""):'<p class="st">Tu carrito está vacío.</p>';
+$("#tot").textContent=bs(t)}
+$("#items").onclick=e=>{const j=e.target.dataset.j;if(j==null)return;const x=cart[j],v=P.find(y=>y.id==x.id).v[x.i],d=+e.target.dataset.d;
+if(d>0&&x.q>=v.s)return toast("Sin más stock");x.q+=d;
+if(x.q<=0){const el=e.target.closest(".it");el.classList.add("gone");setTimeout(()=>{cart.splice(j,1);draw()},300)}else draw()};
+function open(o){$("#cart").classList.toggle("on",o);$("#shade").classList.toggle("on",o)}
+$("#cartBtn").onclick=()=>open(true);$("#close").onclick=$("#shade").onclick=()=>open(false);
+$("#wa").onclick=()=>{if(!cart.length)return toast("Agrega productos primero");
+for(const x of cart){const p=P.find(y=>y.id==x.id),v=p.v[x.i];if(v.s<x.q)return toast(p.n+" "+v.n+" ya no tiene stock")}
+const pay=document.querySelector('input[name=pay]:checked').value;
+const m=cart.map(x=>{const p=P.find(y=>y.id==x.id);return `• ${x.q} x ${p.n} (${p.v[x.i].n}) - Bs ${p.pr*x.q}`}).join("\n");
+const intro=pay=="QR"?"Hola COSMIX, quiero hacer este pedido y pagar con QR. Por favor envíenme el código QR:":"Hola COSMIX, quiero hacer este pedido y pagar en efectivo:";
+window.open("https://wa.me/59162810462?text="+encodeURIComponent(intro+"\n"+m+"\nTotal: "+$("#tot").textContent+"\nPago: "+pay),"_blank")};
+$("#demoBtn").onclick=()=>{const v=P[0].v[0];v.s=v.s>0?0:5;sel[1]=0;grid();toast(v.s?"Kuromi morada repuesta":"Kuromi morada AGOTADA")};
+const st=$("#stars");for(let i=0;i<40;i++){const s=document.createElement("span");s.className="star";s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;st.appendChild(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});
+const am=$("#amodal");
+$("#adm").onclick=e=>{e.preventDefault();$("#alog").style.display="";$("#apanel").style.display="none";$("#pw").value="";am.classList.add("on");$("#shade").classList.add("on")};
+$("#aclose").onclick=()=>{am.classList.remove("on");$("#shade").classList.remove("on")};
+$("#login").onclick=()=>{if($("#pw").value==="8011"){$("#alog").style.display="none";$("#apanel").style.display="";apanel()}else{toast("Contraseña incorrecta");$("#pw").value=""}};
+$("#pw").onkeydown=e=>e.key=="Enter"&&$("#login").click();
+function apanel(){const vs=P.flatMap(p=>p.v.map(v=>({p,v})));
+$("#astats").innerHTML=`<div class="glass"><b>${P.length}</b><br><span class="st">Productos</span></div><div class="glass"><b>${vs.filter(x=>x.v.s>0).length}</b><br><span class="st">Disponibles</span></div><div class="glass"><b>${vs.filter(x=>x.v.s<=0).length}</b><br><span class="st">Agotadas</span></div>`;
+$("#alist").innerHTML=vs.map((x,k)=>`<div class="it"><div class="inf"><b>${x.p.n}</b><br><span class="st">${x.v.n} · ${x.v.s>0?"Disponible":"AGOTADA"}</span></div><div class="q"><button data-k="${k}" data-d="-1">−</button>${x.v.s}<button data-k="${k}" data-d="1">+</button></div></div>`).join("")}
+$("#alist").onclick=e=>{const k=e.target.dataset.k;if(k==null)return;const x=P.flatMap(p=>p.v)[k];x.s=Math.max(0,x.s+ +e.target.dataset.d);apanel();grid()};
+chips();grid();draw();document.querySelectorAll(".rev").forEach(e=>io.observe(e));
+</script></body></html>
